@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Management Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Sidebar Navigation -->
+      <div class="sidebar">
+        <div class="sidebar-logo">
+          <span class="material-symbols-outlined"> folder_managed </span>
+        </div>
+
+        <!-- Top Nav Links -->
+        <div class="sidebar-nav-top">
+          <div class="menu-items active-link" title="Dashboard">
+            <!-- Home Icon -->
+            <span class="material-symbols-outlined"> home </span>
+            <span class="items">Dashboard</span>
+          </div>
+          <div class="menu-items" title="Clients">
+            <!-- User/People Icon -->
+            <span class="material-symbols-outlined"> contacts_product </span>
+            <span class="items">Clients</span>
+          </div>
+          <div class="menu-items" title="Invoices">
+            <!-- List/Document Icon -->
+            <span class="material-symbols-outlined"> receipt_long </span>
+            <span class="items">Invoices</span>
+          </div>
+          <div class="menu-items" title="Bills">
+            <!-- Bill/Receipt Icon -->
+            <span class="material-symbols-outlined"> request_quote </span>
+            <span class="items">Bills</span>
+          </div>
+          <div class="menu-items" title="Reports">
+            <!-- Chart Icon -->
+            <span class="material-symbols-outlined"> monitoring </span>
+            <span class="items">Reports</span>
+          </div>
+          <div class="menu-items" title="Settings">
+            <!-- Gear Icon -->
+            <span class="material-symbols-outlined"> settings </span>
+            <span class="items">settings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="main-content">
+        <!-- Header Section -->
+        <header class="header">
+          <div class="header-text">
+            <h1 class="dashboard-title">Invoice Management</h1>
+            <h2 class="dashboard-subtitle">Dashboard</h2>
+          </div>
+          <div class="header-controls">
+            <span class="icon-btn" title="Help">
+              <!-- Help Icon -->
+              <span class="material-symbols-outlined"> help </span>
+            </span>
+            <span class="icon-btn" title="Notifications">
+              <!-- Bell Icon -->
+              <span class="material-symbols-outlined"> notifications </span>
+            </span>
+            <span class="icon-btn" title="Mail">
+              <!-- Mail Icon -->
+              <span class="material-symbols-outlined"> mail </span>
+            </span>
+            <span class="icon-btn" title="User Profile">
+              <!-- User Circle Icon -->
+              <span class="material-symbols-outlined"> account_circle </span>
+            </span>
+          </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="dashboard-panels">
+          <!-- 1. Invoice List & Filters Panel -->
+          <div class="invoice-list-panel">
+            <!-- invoice Header and Actions -->
+            <div class="invoice-header-action">
+              <h2>Invoices</h2>
+              <div class="search-filter-add">
+                <!-- Search Input -->
+                <div class="search-filter">
+                  <input
+                    type="text"
+                    class="search-input"
+                    placeholder="Search invoices..."
+                  />
+                  <span class="material-symbols-outlined" title="Filter">
+                    filter_alt
+                  </span>
+                </div>
+                <!-- Add Invoice Button -->
+                <button class="btn btn-primary btn-with-icon">
+                  New
+                  <svg
+                    class="icon-inner"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <!-- Filter Popover (Visible for Demo/Structure) -->
+              <div class="filter-popover">
+                <div class="filter-group">
+                  <h4>Filter by Status</h4>
+                  <div class="filter-status-buttons">
+                    <button class="status-btn active-status">Paid</button>
+                    <button class="status-btn">Pending</button>
+                    <button class="status-btn">Overdue</button>
+                  </div>
+                  <div class="filter-group-checkbox">
+                    <input type="checkbox" id="show-late" />
+                    <label for="show-late">Show late payments</label>
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <h4>Filter by Client</h4>
+                  <div class="filter-client-search">
+                    <input type="text" placeholder="Search Client" />
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19.5l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                      />
+                    </svg>
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <h4>Filter by Date Range</h4>
+                  <div class="filter-date-range">
+                    <input type="date" placeholder="From" />
+                    <span>to</span>
+                    <input type="date" placeholder="To" />
+                  </div>
+                </div>
+                <div class="filter-actions">
+                  <button class="btn btn-primary">Apply Filters</button>
+                  <button class="btn btn-clear">Clear Filters</button>
+                </div>
+              </div>
+            </div>
+            <!-- Invoice List Scroll Area -->
+            <div class="invoice-list-scroll">
+              <!-- Invoice Item 1 (Active) -->
+              <div class="invoice-item active">
+                <div class="item-details">
+                  <div class="invoice-id">Avery Khan</div>
+                  <div class="invoice-date">INV-0155 | 30/05/2023</div>
+                </div>
+                <div class="item-status-amount">
+                  <div class="item-amount">$1,300.00</div>
+                  <div class="item-status">PAID</div>
+                </div>
+              </div>
+
+              <!-- Invoice Item 2 -->
+              <div class="invoice-item">
+                <div class="item-details">
+                  <div class="invoice-id">Evan Thomas</div>
+                  <div class="invoice-date">INV-0151 | 30/05/2023</div>
+                </div>
+                <div class="item-status-amount">
+                  <div class="item-amount">$1,476.00</div>
+                  <div class="item-status">PAID</div>
+                </div>
+              </div>
+
+              <!-- Invoice Item 3 -->
+              <div class="invoice-item">
+                <div class="item-details">
+                  <div class="invoice-id">Caleb Mitchell</div>
+                  <div class="invoice-date">INV-0149 | 12/05/2023</div>
+                </div>
+                <div class="item-status-amount">
+                  <div class="item-amount">$2,200.00</div>
+                  <div class="item-status">PAID</div>
+                </div>
+              </div>
+
+              <!-- Invoice Item 4 -->
+              <div class="invoice-item">
+                <div class="item-details">
+                  <div class="invoice-id">Lily Rodriquez</div>
+                  <div class="invoice-date">INV-0144 | 15/05/2023</div>
+                </div>
+                <div class="item-status-amount">
+                  <div class="item-amount">$1,250.00</div>
+                  <div class="item-status">PAID</div>
+                </div>
+              </div>
+              <!-- Invoice Item 5 -->
+              <div class="invoice-item">
+                <div class="item-details">
+                  <div class="invoice-id">Owen Lee</div>
+                  <div class="invoice-date">INV-0145 | 18/05/2023</div>
+                </div>
+                <div class="item-status-amount">
+                  <div class="item-amount">$2,100.00</div>
+                  <div class="item-status">PAID</div>
+                </div>
+              </div>
+              <!-- Invoice Item 6 -->
+              <div class="invoice-item">
+                <div class="item-details">
+                  <div class="invoice-id">Chloe Myers</div>
+                  <div class="invoice-date">INV-0146 | 19/05/2023</div>
+                </div>
+                <div class="item-status-amount">
+                  <div class="item-amount">$1,950.00</div>
+                  <div class="item-status">PAID</div>
+                </div>
+              </div>
+              <!-- Invoice Item 7 -->
+              <div class="invoice-item">
+                <div class="item-details">
+                  <div class="invoice-id">Xavier Davis</div>
+                  <div class="invoice-date">INV-0147 | 20/05/2023</div>
+                </div>
+                <div class="item-status-amount">
+                  <div class="item-amount">$3,203.00</div>
+                  <div class="item-status">PAID</div>
+                </div>
+              </div>
+              <!-- Invoice Item 8 -->
+              <div class="invoice-item">
+                <div class="item-details">
+                  <div class="invoice-id">Harper Martinez</div>
+                  <div class="invoice-date">INV-0148 | 22/05/2023</div>
+                </div>
+                <div class="item-status-amount">
+                  <div class="item-amount">$2,400.00</div>
+                  <div class="item-status">PAID</div>
+                </div>
+              </div>
+              <!-- Invoice Item 9 -->
+              <div class="invoice-item">
+                <div class="item-details">
+                  <div class="invoice-id">Logan Wright</div>
+                  <div class="invoice-date">INV-0149 | 25/05/2023</div>
+                </div>
+                <div class="item-status-amount">
+                  <div class="item-amount">$1,450.00</div>
+                  <div class="item-status">PAID</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Invoice Detail Panel -->
+          <div class="invoice-detail-panel">
+            <!-- Detail Header -->
+            <div class="detail-header">
+              <span class="status-badge">STATUS: PAID</span>
+              <button class="btn btn-secondary">Export</button>
+            </div>
+
+            <!-- Invoice and Company Info -->
+            <div class="invoice-main-info">
+              <div class="invoice-id-block">
+                <p class="detail-label-subtle">Invoice Number</p>
+                <h2>Invoice : 01543</h2>
+                <p class="detail-label-subtle issue-date-label">Issued Date</p>
+                <p>12/05/2023</p>
+              </div>
+              <div class="invoice-logo-block">
+                <!-- Logo SVG Placeholder -->
+                <svg
+                  class="logo-icon"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path
+                    fill="var(--color-bg-card)"
+                    d="M12 2a10 10 0 110 20 10 10 0 010-20zm0 17a7 7 0 100-14 7 7 0 000 14z"
+                  />
+                  <path
+                    fill="var(--color-primary-dark)"
+                    d="M13.5 12h-3V8h3v4zM12 16.5l3.5-3.5H8.5l3.5 3.5z"
+                  />
+                </svg>
+                <h4>Globex</h4>
+                <address>
+                  Globex Network LLC<br />
+                  1235 W. Ashland Ave Street,<br />
+                  Louisville, Kentucky, 40275,<br />
+                  United States
+                </address>
+              </div>
+            </div>
+
+            <!-- Client and Summary Info -->
+            <div class="invoice-client-summary">
+              <div class="client-info">
+                <p class="detail-label-subtle">Client</p>
+                <h4>Hexagon Digital</h4>
+                <address>
+                  Caleb Mitchell<br />
+                  628 Amherst Dr NE, Albuquerque,<br />
+                  87105, United States
+                </address>
+              </div>
+
+              <div class="client-info summary-block">
+                <div class="top-summary-info">
+                  <p>Total Amount</p>
+                  <p class="summary-amount-primary">$2,200.00</p>
+                </div>
+                <div class="down-summary-info">
+                  <p class="detail-label-subtle issue-date-label">
+                    Amount Paid
+                  </p>
+                  <p>$0.00</p>
+                </div>
+              </div>
+
+              <div class="client-info summary-block">
+                <div class="top-summary-info">
+                  <p>Balance Due</p>
+                  <p class="summary-amount-primary">$2,200.00</p>
+                </div>
+                <div class="down-summary-info">
+                  <p class="detail-label-subtle issue-date-label">Due Date</p>
+                  <p>25/05/2023</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Line Items Table -->
+            <div class="line-items">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S/N</th>
+                    <th>Item & Description</th>
+                    <th class="th-right">Qty.</th>
+                    <th class="th-right">Rate</th>
+                    <th class="th-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Network Cable</td>
+                    <td>4.00</td>
+                    <td>30.00</td>
+                    <td>$1,200.00</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Network Router</td>
+                    <td>5.00</td>
+                    <td>20.00</td>
+                    <td>$1,000.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Invoice Totals -->
+            <div class="invoice-totals">
+              <table class="totals-table">
+                <tr>
+                  <td>Sub Total</td>
+                  <td>$2,200.00</td>
+                </tr>
+                <tr>
+                  <td>Tax (0%)</td>
+                  <td>$0.00</td>
+                </tr>
+                <tr>
+                  <td>Total</td>
+                  <td>$2,200.00</td>
+                </tr>
+                <tr>
+                  <td>Balance Due</td>
+                  <td>$2,200.00</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
